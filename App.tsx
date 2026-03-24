@@ -1,7 +1,7 @@
 import { NavigationContainer } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
-import { View, Text, TouchableOpacity } from 'react-native';
+import { View, Text, StyleSheet, Platform } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { colors } from './src/theme/colors';
 
@@ -99,18 +99,44 @@ function MainTabs() {
 
 export default function App() {
   return (
-    <NavigationContainer>
-      <Stack.Navigator screenOptions={{ headerShown: false }}>
-        <Stack.Screen name="Splash" component={SplashScreen} />
-        <Stack.Screen name="OnboardingWhy" component={OnboardingWhy} />
-        <Stack.Screen name="OnboardingSetup" component={OnboardingSetup} />
-        <Stack.Screen name="MainTabs" component={MainTabs} />
-        <Stack.Screen 
-          name="SubmissionConfirmation" 
-          component={SubmissionConfirmation} 
-          options={{ presentation: 'modal' }} 
-        />
-      </Stack.Navigator>
-    </NavigationContainer>
+    <View style={styles.webContainer}>
+      <View style={styles.mobileFrame}>
+        <NavigationContainer>
+          <Stack.Navigator screenOptions={{ headerShown: false }}>
+            <Stack.Screen name="Splash" component={SplashScreen} />
+            <Stack.Screen name="OnboardingWhy" component={OnboardingWhy} />
+            <Stack.Screen name="OnboardingSetup" component={OnboardingSetup} />
+            <Stack.Screen name="MainTabs" component={MainTabs} />
+            <Stack.Screen 
+              name="SubmissionConfirmation" 
+              component={SubmissionConfirmation} 
+              options={{ presentation: 'modal' }} 
+            />
+          </Stack.Navigator>
+        </NavigationContainer>
+      </View>
+    </View>
   );
 }
+
+const styles = StyleSheet.create({
+  webContainer: {
+    flex: 1,
+    backgroundColor: Platform.OS === 'web' ? '#F3F4F6' : '#FFFFFF',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  mobileFrame: {
+    flex: 1,
+    width: '100%',
+    maxWidth: Platform.OS === 'web' ? 480 : '100%',
+    backgroundColor: '#FFFFFF',
+    maxHeight: Platform.OS === 'web' ? 900 : '100%',
+    overflow: 'hidden',
+    ...(Platform.OS === 'web' && {
+      boxShadow: '0 20px 40px rgba(0,0,0,0.1)',
+      marginVertical: Platform.OS === 'web' ? 20 : 0,
+      borderRadius: Platform.OS === 'web' ? 32 : 0,
+    } as any),
+  }
+});

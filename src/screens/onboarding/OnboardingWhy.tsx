@@ -9,9 +9,11 @@ export function OnboardingWhy({ navigation }: any) {
   return (
     <SafeAreaView style={styles.container}>
       <View style={styles.content}>
-        <View style={styles.imagePlaceholder}>
-          <Text style={{ color: colors.gray400 }}>[ Hero Image ]</Text>
-        </View>
+        <Image 
+          source={require('../../assets/onboarding_hero.png')} 
+          style={styles.imagePlaceholder} 
+          resizeMode="cover"
+        />
         <Text style={styles.title}>Measure. Reduce. Report.</Text>
         <Text style={styles.description}>
           Enterprise-grade carbon accounting and ESG reporting, built for European companies. 
