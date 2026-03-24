@@ -10,7 +10,7 @@ export function OnboardingWhy({ navigation }: any) {
     <SafeAreaView style={styles.container}>
       <View style={styles.content}>
         <Image 
-          source={require('../../assets/onboarding_hero.png')} 
+          source={require('../../../assets/onboarding_hero.png')} 
           style={styles.imagePlaceholder} 
           resizeMode="cover"
         />
